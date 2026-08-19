@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafios de Flexbox</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --ink: #23241f;
+    --muted: #6b6a63;
+    --accent: #3d6b5c;
+    --accent-light: #e7efe9;
+    --card-bg: #ffffff;
+    --border: #e1dfd8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .intro {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 8px;
+  }
+
+  .intro h1 {
+    font-size: 1.9rem;
+    margin-bottom: 4px;
+  }
+
+  .intro p {
+    color: var(--muted);
+  }
+
+  section.desafio {
+    max-width: 900px;
+    margin: 0 auto 56px;
+    padding: 0 24px;
+  }
+
+  section.desafio h2 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+
+  section.desafio .desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  .demo-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  code.hint {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+
+  /* ---------- DESAFIO 1: Menu Horizontal ---------- */
+
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;              /* alinha os itens horizontalmente */
+    justify-content: space-between; /* distribui o espaço igualmente */
+    align-items: center;        /* centraliza verticalmente */
+    background: var(--ink);
+    border-radius: 8px;
+    padding: 4px 12px;
+  }
+
+  .menu li a {
+    display: block;
+    padding: 14px 16px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+  }
+
+  .menu li a:hover {
+    background: var(--accent);
+  }
+
+  /* ---------- DESAFIO 2: Galeria de Imagens ---------- */
+
+  .galeria {
+    display: flex;
+    flex-wrap: wrap;          /* quebra a linha quando não há espaço */
+    justify-content: center;  /* centraliza o conteúdo */
+    gap: 16px;                /* espaçamento uniforme */
+  }
+
+  .galeria .item {
+    width: 140px;
+    height: 140px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+  }
+
+  .galeria .item:hover {
+    transform: scale(1.04);
+  }
+
+  .galeria .item:nth-child(1) { background: #3d6b5c; }
+  .galeria .item:nth-child(2) { background: #b3552f; }
+  .galeria .item:nth-child(3) { background: #4a5a8f; }
+  .galeria .item:nth-child(4) { background: #8f4a72; }
+  .galeria .item:nth-child(5) { background: #7a8f4a; }
+  .galeria .item:nth-child(6) { background: #c98d1f; }
+
+  /* ---------- DESAFIO 3: Cartão de Perfil ---------- */
+
+  .cartao {
+    display: flex;
+    flex-direction: column;   /* alinha imagem e texto verticalmente */
+    align-items: center;      /* centraliza tudo horizontalmente, inclusive o botão */
+    text-align: center;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #6ea88f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .cartao h3 {
+    margin: 4px 0 0;
+  }
+
+  .cartao p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn:hover {
+    background: #2e5346;
+    transform: translateY(-1px);
+  }
+
+  /* ---------- DESAFIO 4: Layout de Página Simples ---------- */
+
+  .pagina {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;         /* simula a altura da tela */
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .pagina header {
+    background: var(--ink);
+    color: #fff;
+    padding: 16px 24px;
+    font-weight: 600;
+  }
+
+  .pagina main {
+    flex: 1;                   /* faz a seção principal ocupar o espaço disponível */
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .pagina .conteudo {
+    flex: 3;
+    background: var(--accent-light);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .pagina .sidebar {
+    flex: 1;
+    background: #eeece5;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .pagina footer {
+    background: var(--ink);
+    color: #cfcfc9;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.85rem;
+    /* como header/main/footer estão em coluna com main flex:1,
+       o footer é empurrado naturalmente para o final */
+  }
+
+  @media (max-width: 640px) {
+    .menu {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pagina main {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Praticando Flexbox</h1>
+  <p>Redimensione a janela do navegador para testar a responsividade de cada desafio.</p>
+</div>
+
+<!-- DESAFIO 1 -->
+<section class="desafio">
+  <h2>Desafio 1 — Menu Horizontal</h2>
+  <p class="desc">display: flex + justify-content: space-between + align-items: center</p>
+  <div class="demo-box">
+    <ul class="menu">
+      <li><a href="#">Início</a></li>
+      <li><a href="#">Sobre</a></li>
+      <li><a href="#">Serviços</a></li>
+      <li><a href="#">Portfólio</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DESAFIO 2 -->
+<section class="desafio">
+  <h2>Desafio 2 — Galeria de Imagens</h2>
+  <p class="desc">display: flex + flex-wrap: wrap + justify-content: center + gap</p>
+  <div class="demo-box">
+    <div class="galeria">
+      <div class="item">Foto 1</div>
+      <div class="item">Foto 2</div>
+      <div class="item">Foto 3</div>
+      <div class="item">Foto 4</div>
+      <div class="item">Foto 5</div>
+      <div class="item">Foto 6</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESAFIO 3 -->
+<section class="desafio">
+  <h2>Desafio 3 — Cartão de Perfil</h2>
+  <p class="desc">flex-direction: column + align-items: center</p>
+  <div class="demo-box">
+    <div class="cartao">
+      <div class="avatar">MC</div>
+      <h3>Maria Clara</h3>
+      <p>Desenvolvedora front-end apaixonada por CSS e boas interfaces.</p>
+      <button class="btn">Seguir</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESAFIO 4 -->
+<section class="desafio">
+  <h2>Desafio 4 — Layout de Página Simples</h2>
+  <p class="desc">Coluna flex no wrapper + main com flex: 1 empurra o rodapé para baixo</p>
+  <div class="pagina">
+    <header>Meu Site</header>
+    <main>
+      <div class="conteudo">
+        <strong>Conteúdo principal</strong>
+        <p>Esta área ocupa o espaço disponível graças ao flex: 1 no elemento &lt;main&gt;.</p>
+      </div>
+      <div class="sidebar">
+        <strong>Sidebar</strong>
+        <p>Links úteis, categorias, anúncios...</p>
+      </div>
+    </main>
+    <footer>© 2026 — Rodapé sempre no final</footer>
+  </div>
+</section>
+
+</body>
+</html>
